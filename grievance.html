@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grievance Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ff69b4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #ff1493;
+        }
+        .container {
+            background-color: #ffb6c1;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+            color: #ff69b4;
+        }
+        .form-group {
+            margin: 10px 0;
+        }
+        textarea {
+            width: 90%;
+            padding: 10px;
+            border: 2px solid #ff69b4;
+            border-radius: 5px;
+            resize: vertical;
+            background-color: #fff0f5;
+            color: #ff69b4;
+        }
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            width: 90%;
+            background-color: #ff69b4;
+            color: #fff0f5;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #ff1493;
+        }
+        #thankYou {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="grievance" class="container">
+        <h2>Hello Faheem,</h2>
+        <p>Please enter your complaint and solution here.</p>
+        <div class="form-group">
+            <textarea id="complaint" placeholder="Your complaint..." rows="4" required></textarea>
+        </div>
+        <div class="form-group">
+            <textarea id="solution" placeholder="Your solution..." rows="4" required></textarea>
+        </div>
+        <button onclick="sendComplaint()">Submit</button>
+    </div>
+
+    <div id="thankYou" class="container">
+        <h2>Thank you for registering your complaint!I would work on it.</h2>
+        <p>Fluffy kisses all over my baby's face! ❤️</p>
+        <button onclick="resetForm()">Submit Another</button>
+    </div>
+
+    <script>
+        function sendComplaint() {
+            const complaint = document.getElementById('complaint').value;
+            const solution = document.getElementById('solution').value;
+            // This is a placeholder for email functionality
+            //alert(`Complaint: ${complaint}\nSolution: ${solution}`);
+            document.getElementById('grievance').style.display = 'none';
+            document.getElementById('thankYou').style.display = 'block';
+            // To send email, you need a backend (see below)
+        }
+
+        function resetForm() {
+            document.getElementById('thankYou').style.display = 'none';
+            document.getElementById('grievance').style.display = 'block';
+            document.getElementById('complaint').value = '';
+            document.getElementById('solution').value = '';
+        }
+    </script>
+</body>
+</html>
